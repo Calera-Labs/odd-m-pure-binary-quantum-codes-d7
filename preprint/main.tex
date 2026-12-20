@@ -1,0 +1,361 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,pdftitle={Three New Odd-Redundancy Pure Binary Quantum Codes [[55,28,7]], [[56,29,7]], and [[62,33,7]]},pdfauthor={Casey Lee Race}]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\aff}{\mathrm{aff}}
+\newcommand{\qcode}[3]{[\![#1, #2, #3]\!]_2}
+\newcommand{\codeid}[1]{\nolinkurl{#1}}
+\newcommand{\zenododoi}{\href{https://doi.org/10.5281/zenodo.25458436}{\texttt{10.5281/zenodo.25458436}}}
+
+\title{\textbf{Three New Odd-Redundancy Pure Binary Quantum Codes \texorpdfstring{$\qcode{55}{28}{7}$}{[[55,28,7]]\_2}, \texorpdfstring{$\qcode{56}{29}{7}$}{[[56,29,7]]\_2}, and \texorpdfstring{$\qcode{62}{33}{7}$}{[[62,33,7]]\_2} via Cyclic Graph-State Subcodes and Exact \texorpdfstring{$\F_2$}{F2} Symplectic Hitting Sets}}
+
+\author{Casey Lee Race\\
+\small Calera Computing, Inc.\\
+\small \texttt{support@caleralabs.com} \quad$|$\quad ORCID: \texttt{0009-0006-5237-1112}\\
+\small Artifacts \& Certificates: Zenodo DOI \zenododoi}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every $\F_4$-linear Hermitian self-orthogonal quantum stabilizer code $\qcode{n}{k}{d}$ necessarily has even stabilizer redundancy $m = n - k$, leaving an algebraic blind spot at odd-$m$ entries of the binary qubit code tables. We construct explicit, strictly non-$\F_4$-linear additive binary stabilizer codes directly over $\F_2^{2n}$ by combining cyclic and bordered-cyclic graph-state subcodes $H = [P \mid PA]$ with exact $\F_2$ symplectic hitting-set subcoding. Across block lengths $n \in [50, 62]$, this framework yields four pure distance-$7$ binary qubit codes that each strictly improve the live minimum-distance lower bound ($6 \to 7$) on Markus Grassl's \texttt{codetables.de} (verified live December~20, 2026): three new odd-$m$ records (to the best of our knowledge relative to live \texttt{codetables.de} and the published literature)---\textbf{$\qcode{55}{28}{7}$} ($m=27$, live $6\text{--}9$), \textbf{$\qcode{56}{29}{7}$} ($m=27$, live $6\text{--}9$), and \textbf{$\qcode{62}{33}{7}$} ($m=29$, live $6\text{--}10$)---together with an independent strictly non-$\F_4$-linear additive realization of \textbf{$\qcode{50}{24}{7}$} ($m=26$, live $6\text{--}9$), whose parameters were previously attained via group rings over $\F_4$ by Yu and Zhu (\emph{Int.\ J.\ Theor.\ Phys.}\ 2024). All three odd-$m$ codes are totally $\F_4$-antilinear ($\mathcal{S} \cap \omega\mathcal{S} = \{0\}$) and, having odd redundancy $m$, cannot be made $\F_4$-linear under any local Clifford equivalence. We prove two structural obstructions governing cyclic hitting-set distance boosting---an odd-cycle orbit-parity obstruction and a bordered-cyclic decoupling obstruction---and show how two-row commuting hitting sets, even-period cyclic blocks, and odd-weight cyclic divisors resolve them, allowing one or two commuting rows to annihilate $98$ to $150$ weight-$6$ logical operators simultaneously. All four codes are certified by (i)~an exhaustive meet-in-the-middle syndrome check over all $3{,}063{,}067$ weight-$\le 3$ Pauli operators (establishing purity and $d \ge 7$; reproduced by an independent script), (ii)~a Lean~4.33.0 kernel proof of $16$ theorems (generator count, commutation, full rank, and an explicit weight-$7$ logical witness, i.e.\ $d \le 7$) with zero \texttt{sorry} and zero \texttt{native\_decide}, and (iii)~a cross-format consistency check of the JSON, Lean, and Magma representations; the Magma script targets the \texttt{codetables.de} submission and is not an independent proof.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Binary additive quantum stabilizer codes $\qcode{n}{k}{d}$ form the algebraic backbone of fault-tolerant quantum error correction~\cite{CRSS1997,CRSS1998,Ketkar2006,Grassl2021}. In the Calderbank--Rains--Shor--Sloane (CRSS) correspondence, an $\qcode{n}{k}{d}$ stabilizer code is equivalent to an additive subgroup $\mathcal{S} \subset \F_4^n$ of binary dimension $m = n - k$ that is self-orthogonal under the trace-Hermitian inner product, with minimum distance
+\[
+  d \;=\; \min\bigl\{\,\wt(v) : v \in \mathcal{S}^{\perp_{\mathrm{tr}}} \setminus \mathcal{S}\,\bigr\},
+\]
+and the code is \emph{pure} (non-degenerate) if every nonzero $v \in \mathcal{S}^{\perp_{\mathrm{tr}}}$ satisfies $\wt(v) \ge d$~\cite{CRSS1998,Rains1998,BallCentellesHuber2023}. The authoritative public benchmark for the largest achievable minimum distance $d$ at each $(n, k)$ is Markus Grassl's online database \texttt{codetables.de}~\cite{GrasslCodeTables}.
+
+A large majority of known record-holding binary quantum codes at moderate lengths ($n \in [40, 80]$) are constructed as $\F_4$-\emph{linear} Hermitian self-orthogonal codes, exploiting cyclic, constacyclic, quasi-cyclic, nearly self-orthogonal, and group-ring structures over $\F_4$~\cite{LisonekSingh2014,Guan2022,YuZhu2024}. However, $\F_4$-linearity imposes a rigid parity constraint: any $\F_4$-linear subspace $\mathcal{S} \subset \F_4^n$ of $\F_4$-dimension $r$ has $\F_2$-dimension $m = n - k = 2r$, which is necessarily \emph{even}. Consequently, odd-$m$ entries in \texttt{codetables.de} cannot be populated directly by $\F_4$-linear constructions and frequently lag behind even-$m$ neighbors, relying on padding ($\qcode{n}{k}{d} \to \qcode{n+1}{k}{d}$) or shortening from even-$m$ codes. Figure~\ref{fig:frontier} illustrates this staircase phenomenon directly on the live \texttt{codetables.de} $d = 7$ frontier for $n \in [48, 64]$: across the entire plateau $n \in [55, 62]$, the live frontier is pinned at even redundancies $m = 28$ and $m = 30$, with every odd-$m$ frontier point in $[54, 61]$ arising solely as a padded neighbor of an even-$m$ code.
+
+\paragraph{Relation to Existing Additive and Graph-Code Constructions.}
+Strictly additive (non-$\F_4$-linear) constructions have long been recognized as capable of surpassing $\F_4$-linear codes, beginning with quantum twisted codes~\cite{BierbrauerEdel2000} and more recently demonstrated systematically for quaternary additive codes outperforming their $\F_4$-linear counterparts~\cite{Guan2023}. Independently, graph-state representations~\cite{SchlingemannWerner2001,GrasslKlappeneckerRotteler2002} and their local Clifford equivalence via local complementation~\cite{VandenNest2004} underpin both codeword stabilized (CWS) codes~\cite{Cross2009} and extensive classifications of extremal self-dual ($k = 0$) additive codes over $\F_4$ using circulant, double-circulant, and bordered-circulant graphs~\cite{GulliverKim2004,DanielsenParker2006,Varbanov2008,Danielsen2009}. Rather than fixing $k = 0$ self-duality or searching unstructured CWS classical codes, we parameterize arbitrary-redundancy ($m$ odd or even) stabilizer \emph{subcodes} $H_0 = [P \mid P A]$ of two-block circulant and bordered-circulant graph states, and pair them with an exact $\F_2$ linear-algebraic formulation of quantum subcoding (expurgation~\cite{CRSS1998,Rains1998}) that boosts minimum distance $d-1 \to d$ by hitting all minimum-weight dual vectors simultaneously.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_codetables_frontier.pdf}
+  \caption{Live \texttt{codetables.de} binary qubit $d = 7$ frontier for $n \in [48, 64]$ (verified December~20, 2026) and the four pure codes constructed in this work. \textbf{(a)}~Maximum logical qubits $k_{\max}(n)$ achieving $d \ge 7$: each of our four codes advances $k_{\max}(n)$ by $+1$ on the live table (raising the lower bound $6 \to 7$). \textbf{(b)}~Equivalent minimum stabilizer redundancy $m = n - k_{\max}(n)$: across $n \in [55, 62]$, the live frontier is pinned at even redundancies $m \in \{28, 30\}$, which our three odd-$m$ codes pierce at $m = 27$ ($n = 55, 56$) and $m = 29$ ($n = 62$).}
+  \label{fig:frontier}
+\end{figure}
+
+In this paper, we avoid the even-$m$ restriction of $\F_4$-linear constructions by working directly in the binary symplectic graph-state representation $H = [P \mid PA] \in \F_2^{m \times 2n}$~\cite{SchlingemannWerner2001,GrasslKlappeneckerRotteler2002,Cross2009}, where $A \in \F_2^{n \times n}$ is a symmetric hollow adjacency matrix with two-block circulant or bordered-circulant structure and $P \in \F_2^{m \times n}$ is a full-rank binary parity-check subspace of arbitrary (odd or even) dimension $m$. Starting from a base $\qcode{n}{k+1}{6}$ or $\qcode{n}{k+2}{6}$ cyclic graph-state subcode, we enumerate its complete set $V$ of weight-$6$ logical operators via meet-in-the-middle syndrome hashing and solve an exact $\F_2$ affine linear system---a \emph{symplectic hitting set}---that adjoins one or two commuting stabilizer rows to annihilate every vector in $V$ simultaneously.
+
+\paragraph{Summary of Results.}
+Our method produces four explicitly verified, pure, strictly non-$\F_4$-linear distance-$7$ binary qubit codes, each improving a live entry ($6 \to 7$) on \texttt{codetables.de} as of December~20, 2026:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Three new odd-$m$ records:} pure $\qcode{55}{28}{7}$ ($m = 27$, live $6\text{--}9$), pure $\qcode{56}{29}{7}$ ($m = 27$, live $6\text{--}9$), and pure $\qcode{62}{33}{7}$ ($m = 29$, live $6\text{--}10$), each advancing the live \texttt{codetables.de} lower bound ($6 \to 7$). All three satisfy $\mathcal{S} \cap \omega\mathcal{S} = \{0\}$ (maximal $\F_4$-linear subcode of dimension~$0$) and, by Proposition~\ref{prop:evenm}(ii), cannot be mapped to any $\F_4$-linear code under any local Clifford equivalence.
+  \item \textbf{One independent additive realization at $m = 26$:} pure $\qcode{50}{24}{7}$ ($m = 26$, live $6\text{--}9$), which also improves the live \texttt{codetables.de} bound ($6 \to 7$). In accordance with primary-source literature attribution, we explicitly credit Cong Yu and Shixin Zhu~\cite{YuZhu2024} for previously constructing a $\qcode{50}{24}{7}$ binary quantum code via group rings and skew group rings over $\F_4$; our code is an independent, strictly non-$\F_4$-linear additive realization ($\dim_{\F_2}(\mathcal{S} \cap \omega\mathcal{S}) = 2 < 26$) obtained by a single hitting-set row killing $150$ weight-$6$ logical operators.
+  \item \textbf{Structural hitting-set obstructions and resolutions:} We prove the \emph{odd-cycle hitting-set parity obstruction} (Proposition~\ref{prop:oddcycle}) and the \emph{bordered-cyclic decoupling obstruction} (Proposition~\ref{prop:bordered}), explaining why naive cyclic templates fail and characterizing the exact two-row splitting, even-period, and odd-weight divisor resolutions that unlock all four codes.
+  \item \textbf{Verification:} All four stabilizer matrices and weight-$7$ logical witnesses are released in JSON, Lean~4.33.0, and Magma formats, checked for cross-format consistency. Purity and $d \ge 7$ rest on the exhaustive meet-in-the-middle check over $3{,}063{,}067$ weight-$\le 3$ Pauli operators (the Lean kernel theorems certify well-definedness and $d \le 7$, not $d \ge 7$).
+\end{enumerate}
+
+\section{Algebraic Framework: Graph-State Subcodes and Symplectic Hitting Sets}
+\label{sec:framework}
+
+\subsection{Binary Symplectic Formulation and the Odd-\texorpdfstring{$m$}{m} Obstruction}
+
+Identify an $n$-qubit Pauli operator (modulo global phase $\{\pm 1, \pm i\}$) with a binary vector $(x \mid z) \in \F_2^{2n}$ via the coordinate map
+\[
+  I \leftrightarrow (0,0),\qquad X \leftrightarrow (1,0),\qquad Z \leftrightarrow (0,1),\qquad Y \leftrightarrow (1,1).
+\]
+Equivalently, over $\F_4 = \F_2[\omega]/(\omega^2 + \omega + 1)$, this corresponds to the CRSS bijection $I \mapsto 0$, $X \mapsto 1$, $Z \mapsto \omega$, $Y \mapsto \omega^2$, under which scalar multiplication by $\omega$ acts on $\F_2^{2n}$ as the $\F_2$-linear map (of multiplicative order $3$)
+\begin{equation}
+  \omega(x \mid z) \;=\; (z \mid x \oplus z).
+  \label{eq:omega_action}
+\end{equation}
+The symplectic inner product on $\F_2^{2n}$ is
+\[
+  \langle (x_1 \mid z_1),\, (x_2 \mid z_2) \rangle_s \;=\; x_1 \cdot z_2 + z_1 \cdot x_2 \pmod 2,
+\]
+which equals the trace-Hermitian inner product $\mathrm{Tr}_{\F_4/\F_2}(u \cdot \bar{v})$ under the CRSS bijection~\cite{CRSS1998}. The Pauli weight of $v = (x \mid z)$ is $\wt(v) = |\{j \in \{0,\dots,n-1\} : x_j = 1 \text{ or } z_j = 1\}|$. An $\qcode{n}{k}{d}$ additive stabilizer code is an $m$-dimensional isotropic subspace $\mathcal{S} \subset \F_2^{2n}$ ($m = n - k$, $\mathcal{S} \subseteq \mathcal{S}^{\perp_s}$) with $\min\{\wt(v) : v \in \mathcal{S}^{\perp_s} \setminus \mathcal{S}\} = d$. It is \emph{pure} if $\min\{\wt(v) : v \in \mathcal{S}^{\perp_s} \setminus \{0\}\} = d$.
+
+\begin{proposition}[Even-Redundancy Obstruction of $\F_4$-Linear Stabilizer Codes]
+\label{prop:evenm}
+Let $\mathcal{S} \subset \F_2^{2n}$ be an $\qcode{n}{k}{d}$ stabilizer code with redundancy $m = n - k = \dim_{\F_2}(\mathcal{S})$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+  \item The maximal $\F_4$-linear subcode of $\mathcal{S}$ is $\mathcal{S}_{\F_4} := \mathcal{S} \cap \omega\mathcal{S}$, and its $\F_2$-dimension $\dim_{\F_2}(\mathcal{S} \cap \omega\mathcal{S})$ is always even.
+  \item In particular, if $m = n - k$ is odd, then $\mathcal{S}$ is strictly non-$\F_4$-linear and cannot be mapped to any $\F_4$-linear code by any local Clifford operation.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), let $v \in \mathcal{S} \cap \omega\mathcal{S}$. Then $v \in \mathcal{S}$ and $v = \omega u$ for some $u \in \mathcal{S}$. Since $\omega^2 = \omega + 1$ in $\F_4$ and $\mathcal{S}$ is an $\F_2$-subspace, $\omega v = \omega^2 u = \omega u + u = v + u \in \mathcal{S}$. Clearly $\omega v \in \omega\mathcal{S}$ as well, so $\omega(\mathcal{S} \cap \omega\mathcal{S}) \subseteq \mathcal{S} \cap \omega\mathcal{S}$. Conversely, any $\F_4$-subspace $W \subseteq \mathcal{S}$ satisfies $W = \omega W \subseteq \mathcal{S} \cap \omega\mathcal{S}$. Thus $\mathcal{S} \cap \omega\mathcal{S}$ is an $\F_4$-vector space, so $\dim_{\F_2}(\mathcal{S} \cap \omega\mathcal{S}) = 2\dim_{\F_4}(\mathcal{S} \cap \omega\mathcal{S})$ is even. For~(ii), local Clifford operators act on $\F_2^{2n}$ as invertible $\F_2$-linear symplectic transformations, preserving $\dim_{\F_2}(\mathcal{S}) = m$. If any local Clifford image $\mathcal{S}'$ were $\F_4$-linear, then $m = \dim_{\F_2}(\mathcal{S}') = 2\dim_{\F_4}(\mathcal{S}')$ would be even, contradicting odd $m$.
+\end{proof}
+
+\subsection{Graph-State Subcodes of Arbitrary Redundancy Parity}
+
+To construct isotropic subspaces $\mathcal{S} \subset \F_2^{2n}$ of arbitrary (odd or even) dimension $m$ without solving nonlinear quadratic constraints, we parameterize $\mathcal{S}$ as a subcode of a graph state~\cite{SchlingemannWerner2001,GrasslKlappeneckerRotteler2002}.
+
+\begin{proposition}[Automatic Symplectic Isotropy of Graph-State Subcodes]
+\label{prop:graphstate}
+Let $A \in \F_2^{n \times n}$ be any symmetric binary matrix ($A^T = A$) with zero diagonal (the adjacency matrix of a simple graph on $n$ vertices), and let $P \in \F_2^{m \times n}$ be any full-rank binary matrix of rank $m \in \{1, \dots, n\}$. Then the block matrix
+\begin{equation}
+  H \;=\; \bigl[\, P \;\big|\; PA \,\bigr] \;\in\; \F_2^{m \times 2n}
+  \label{eq:graph_subcode}
+\end{equation}
+has exact $\F_2$-rank $m$ and generates a pairwise commuting (isotropic) stabilizer group $\mathcal{S} = \mathrm{rowsp}_{\F_2}(H)$ defining an $\qcode{n}{n-m}{d}$ binary quantum code.
+\end{proposition}
+
+\begin{proof}
+Since $P$ has full row rank $m$, its left block alone forces $\mathrm{rank}_{\F_2}(H) = m$. The pairwise symplectic inner product matrix of the rows of $H$ is
+\[
+  H \begin{pmatrix} 0 & I_n \\ I_n & 0 \end{pmatrix} H^T
+  \;=\; P(PA)^T + (PA)P^T
+  \;=\; P A^T P^T + P A P^T
+  \;=\; P(A^T + A)P^T \;=\; 0 \pmod 2,
+\]
+because $A^T = A$ over $\F_2$.
+\end{proof}
+
+Crucially, Proposition~\ref{prop:graphstate} decouples commutativity from redundancy parity: choosing a cyclic or bordered-cyclic adjacency matrix $A$ (e.g., two circulant blocks of length $L$ with $n = 2L$, or a bordered $n = 1 + 2L$ graph) and selecting $P$ as the generator matrix of a cyclic divisor subcode of dimension $m_0 \in \{m-2, m-1\}$ produces a high-symmetry base code whose minimum distance is typically $d_0 = 6$ with a structured, low-dimensional affine cluster of weight-$6$ logical operators.
+
+\subsection{Exact \texorpdfstring{$\F_2$}{F2} Symplectic Hitting-Set Subcoding}
+
+Given a base pure $\qcode{n}{k+1}{d-1}$ stabilizer code $\mathcal{S}_0$ (here $d = 7$), let
+\[
+  V \;=\; \bigl\{\, v \in \mathcal{S}_0^{\perp_s} \setminus \{0\} : \wt(v) = d - 1 \,\bigr\}
+\]
+be its complete set of minimum-weight dual vectors. Standard quantum subcoding (expurgation~\cite{CRSS1998,Grassl2021}) adjoins a commuting stabilizer generator $u \in \mathcal{S}_0^{\perp_s} \setminus \mathcal{S}_0$ to form $\mathcal{S} = \mathcal{S}_0 \oplus \langle u \rangle$; the following criterion characterizes exactly when a single subcoding step raises the pure minimum distance from $d-1$ to at least $d$ and reduces the search for $u$ to one $\F_2$ linear system.
+
+\begin{theorem}[Exact $\F_2$ Symplectic Hitting-Set Criterion]
+\label{thm:hittingset}
+Let $\mathcal{S}_0 = \mathrm{rowsp}_{\F_2}(H_0) \subset \F_2^{2n}$ be a pure $\qcode{n}{k+1}{d-1}$ stabilizer code ($d \ge 2$) with non-empty set $V = \{v \in \mathcal{S}_0^{\perp_s} \setminus \{0\} : \wt(v) = d - 1\}$. There exists a vector $u \in \F_2^{2n}$ such that $\mathcal{S} = \mathcal{S}_0 \oplus \langle u \rangle$ is a pure $\qcode{n}{k}{\ge d}$ stabilizer code if and only if the inhomogeneous $\F_2$-linear system
+\begin{equation}
+  \langle u, s_i \rangle_s = 0 \quad (\forall\, i = 1,\dots,m-1),
+  \qquad
+  \langle u, v \rangle_s = 1 \quad (\forall\, v \in V)
+  \label{eq:hs_linear}
+\end{equation}
+is consistent, where $\{s_1, \dots, s_{m-1}\}$ is a basis of $\mathcal{S}_0$. Equivalently,~\eqref{eq:hs_linear} is solvable if and only if no odd-cardinality subset of $V$ sums into $\mathcal{S}_0$, i.e., $\mathcal{S}_0 \cap \aff_{\F_2}(V) = \emptyset$.
+\end{theorem}
+
+\begin{proof}
+Suppose $u$ satisfies~\eqref{eq:hs_linear}. Because $\langle u, s_i \rangle_s = 0$ for all $i$ and $\langle u, u \rangle_s = 0$ identically over $\F_2$, $\mathcal{S} = \mathcal{S}_0 + \langle u \rangle$ is isotropic. Since $V \neq \emptyset$ and every $v \in V$ satisfies $\langle u, v \rangle_s = 1$ while $\langle s, v \rangle_s = 0$ for all $s \in \mathcal{S}_0$, we cannot have $u \in \mathcal{S}_0$; hence $\dim_{\F_2}(\mathcal{S}) = (m-1) + 1 = m$. Moreover, $\mathcal{S}^{\perp_s} = \mathcal{S}_0^{\perp_s} \cap \langle u \rangle^{\perp_s} \subseteq \mathcal{S}_0^{\perp_s}$. Because $\mathcal{S}_0$ is pure of distance $d-1$, $\mathcal{S}_0^{\perp_s}$ contains no nonzero vectors of weight $< d-1$, and every weight-$(d-1)$ vector $v \in V$ has $\langle u, v \rangle_s = 1$, so $v \notin \mathcal{S}^{\perp_s}$. Therefore $\mathcal{S}^{\perp_s}$ contains no nonzero vectors of weight $\le d-1$, proving that $\mathcal{S}$ is a pure $\qcode{n}{k}{\ge d}$ code.
+
+Conversely, if $\mathcal{S} = \mathcal{S}_0 \oplus \langle u \rangle$ is an isotropic pure $\qcode{n}{k}{\ge d}$ stabilizer code, then $u$ commutes with $\mathcal{S}_0$ and $\mathcal{S}^{\perp_s} \cap V = \emptyset$, forcing $\langle u, v \rangle_s = 1$ for every $v \in V$. By $\F_2$-Fredholm duality on the non-degenerate symplectic form $\langle \cdot, \cdot \rangle_s$, the system~\eqref{eq:hs_linear} is consistent if and only if every linear dependence $\sum_{j \in J} v_j \in \mathcal{S}_0$ ($J \subseteq V$) has even cardinality $|J| \equiv 0 \pmod 2$, i.e., $\mathcal{S}_0 \cap \aff_{\F_2}(V) = \emptyset$.
+\end{proof}
+
+When $\mathcal{S}_0 \cap \aff_{\F_2}(V) \neq \emptyset$ blocks a $1$-row hitting set, we generalize directly to a \emph{$2$-row commuting hitting set} starting from a pure $\qcode{n}{k+2}{d-1}$ base code $\mathcal{S}_0$: partition $V = V_1 \cup V_2$ (not necessarily disjoint) and solve for two commuting vectors $u_1, u_2 \in \mathcal{S}_0^{\perp_s}$ with $\langle u_1, u_2 \rangle_s = 0$ such that every $v \in V$ has $\langle u_1, v \rangle_s = 1$ or $\langle u_2, v \rangle_s = 1$. If in addition $u_1, u_2$ are linearly independent modulo $\mathcal{S}_0$, then $\mathcal{S} = \mathcal{S}_0 + \langle u_1, u_2 \rangle$ is isotropic of dimension $m$, and every $v\in V$ is expelled from $\mathcal{S}^{\perp_s} = \mathcal{S}_0^{\perp_s} \cap \langle u_1, u_2 \rangle^{\perp_s}$. No element of $\mathcal{S}$ lies in $V$ either: $u_1,u_2,u_1{+}u_2$ commute with both $u_1$ and $u_2$, hence are not hit, and any $s_0+u$ with $s_0\in\mathcal{S}_0$ has the same pairings as $u$. Since $\mathcal{S}_0^{\perp_s}$ has no nonzero vectors of weight $<d-1$, the code $\mathcal{S}$ is pure $\qcode{n}{k}{\ge d}$. (This sufficient condition is what the solver checks; we do not claim it is necessary.)
+
+\subsection{Two Structural Obstructions in Cyclic Graph-State Subcodes}
+
+During systematic exploration of cyclic and bordered-cyclic graph-state families, two sharp algebraic obstructions emerge; both are provable in a few lines and directly dictate our winning constructions.
+
+\begin{proposition}[Odd-Cycle Hitting-Set Parity Obstruction]
+\label{prop:oddcycle}
+Let $\mathcal{S}_0$ be a pure $\qcode{n}{k+1}{d-1}$ code invariant under an order-$L$ cyclic block shift $T$ with $L$ odd. Suppose there exists a weight-$(d-1)$ logical operator $v \in V$ whose full orbit sum lies in the stabilizer group:
+\[
+  \sum_{t=0}^{L-1} T^t v \;\in\; \mathcal{S}_0.
+\]
+Then no $1$-row symplectic hitting set $u$ exists for $\mathcal{S}_0$.
+\end{proposition}
+
+\begin{proof}
+Since $\mathcal{S}_0$ is $T$-invariant and $T$ preserves Pauli weight, every shift $T^t v$ lies in $V$. If $u$ satisfied~\eqref{eq:hs_linear}, then on the one hand $\sum_{t=0}^{L-1} \langle u, T^t v \rangle_s = \sum_{t=0}^{L-1} 1 = L \equiv 1 \pmod 2$ (as $L$ is odd); on the other hand, by linearity, $\sum_{t=0}^{L-1} \langle u, T^t v \rangle_s = \langle u, \sum_{t=0}^{L-1} T^t v \rangle_s = 0$ because $\sum_{t=0}^{L-1} T^t v \in \mathcal{S}_0$ and $u \in \mathcal{S}_0^{\perp_s}$, a contradiction.
+\end{proof}
+
+In two-block $2 \times L$ cyclic graph-state subcodes with odd $L$, including \emph{both} block all-ones vectors in $P$ frequently forces the orbit sum $\sum_{t=0}^{L-1} T^t v$ into $\mathcal{S}_0$, triggering Proposition~\ref{prop:oddcycle}. Proposition~\ref{prop:oddcycle} is a necessary-condition obstruction, not a classification; we use three escapes, and our four codes exercise all three:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Single all-ones mode:} retain only one all-ones parity row in $P$ (used in $\qcode{50}{24}{7}$ with $L = 25$ and $\qcode{55}{28}{7}$ with $L = 27$).
+  \item \textbf{Even cyclic block length $L$:} choose even $L$ so $L \equiv 0 \pmod 2$ neutralizes the orbit-parity sum (used in $\qcode{56}{29}{7}$ with $L = 28$).
+  \item \textbf{Two-row commuting hitting-set splitting:} partition the odd-length orbits across two commuting rows $u_1, u_2$ with $\langle u_1, u_2 \rangle_s = 0$ so neither row needs to hit all $L$ shifts alone (used in $\qcode{62}{33}{7}$ with $L = 31$).
+\end{enumerate}
+
+\begin{proposition}[Bordered-Cyclic Decoupling Obstruction]
+\label{prop:bordered}
+Consider a bordered graph-state code of length $n = 1 + bL$ with adjacency matrix
+\[
+  A \;=\; \begin{pmatrix} 0 & \mathbf{1}_b^T \otimes \mathbf{1}_L^T \\ \mathbf{1}_b \otimes \mathbf{1}_L & A_{\mathrm{circ}} \end{pmatrix}
+\]
+where the border vertex $0$ is adjacent to all $bL$ cyclic vertices (or any union of full $L$-blocks). If every row of $P \in \F_2^{m \times (1+bL)}$ has $P_{i,0} = 0$ and has even Hamming weight on each $L$-block (as occurs whenever $(x+1)$ divides every block cyclic generator polynomial without a border-coupled odd-weight row), then $(PA)_{i,0} = 0$ for all $i$. Consequently, the weight-$1$ Pauli operators $X_0$ and $Z_0$ both commute with $\mathcal{S}$, forcing $d = 1$.
+\end{proposition}
+
+\begin{proof}
+For every row $i$, the border entry of $PA$ is $(PA)_{i,0} = \sum_{j \in N(0)} P_{i,j} \pmod 2$. If $P_{i}$ has even weight on every $L$-block adjacent to vertex~$0$, then $(PA)_{i,0} = 0$. Together with $P_{i,0} = 0$, columns~$0$ and $n$ of $H = [P \mid PA]$ (the $X$- and $Z$-columns of qubit~$0$) are identically zero, so $X_0, Z_0 \in \mathcal{S}^{\perp_s} \setminus \mathcal{S}$ have weight~$1$.
+\end{proof}
+
+To construct the bordered-cyclic odd-$m$ record $\qcode{55}{28}{7}$ ($n = 1 + 2 \times 27$), Proposition~\ref{prop:bordered} excludes divisors divisible by $(x+1)$ without a border-coupled odd-weight row, so we choose a cyclic divisor \emph{not} divisible by $(x+1)$---specifically the odd-weight irreducible divisor $g(x) = x^2 + x + 1 \mid (x^{27} - 1)$---paired with a border-coupled all-ones row. (For notational clarity, Proposition~\ref{prop:bordered} places the border vertex at index~$0$; in the algorithmic implementation and hexadecimal Appendix~\ref{app:matrices}, the border qubit sits equivalently at index $n-1 = bL$.)
+
+\subsection{Algorithmic Discovery Procedure and Base-Family Specification}
+\label{sec:algorithm}
+
+To make the discovery pipeline explicit and reproducible beyond verifying the final matrices, we specify the exact four-stage combinatorial algorithm used to search each $(b, L, \mathrm{border}, g(x))$ family:
+
+\begin{enumerate}[label=\textbf{Stage \arabic*.},leftmargin=4.8em,itemsep=3pt]
+  \item \textbf{Block-circulant / bordered adjacency sampling ($A$):} Fix $b = 2$ cyclic blocks of length $L$ and a border flag $\beta \in \{0, 1\}$, giving block length $n = bL + \beta$. For each diagonal block $A_{ii} \in \F_2^{L \times L}$, draw a uniform random symmetric hollow circulant first row determined by $\lfloor L/2 \rfloor$ independent bits ($A_{ii}[r, r \pm d \bmod L]$ symmetric, diagonal~$0$). For each off-diagonal pair $i < j$, draw a uniform random $L$-bit circulant first row $c_{ij}$ and set $A_{ji} = A_{ij}^T$ (the reversed-polynomial circulant). If $\beta = 1$, couple the border vertex $n-1$ uniformly to a non-empty subset of full $L$-blocks (all-ones on connected blocks, zero otherwise).
+  \item \textbf{Coupled cyclic-divisor parity subspace ($P$ and $H_0 = [P \mid PA]$):} Choose a divisor $g(x) \mid (x^L - 1)$ over $\F_2$ of degree $r = \deg g$. For each block $i \in \{0, \dots, b-1\}$, sample a uniform random polynomial $q_i(x) \in \F_2[x]/(x^L - 1)$ and set $p_i(x) = q_i(x)\,g(x) \bmod (x^L - 1)$. Collect all $L$ simultaneous cyclic shifts $s = 0, \dots, L-1$ of the coupled row $(p_0 \mid \dots \mid p_{b-1} \mid b_{\mathrm{bor}})$, where the border bit $b_{\mathrm{bor}} \in \{0,1\}$ is sampled randomly only when $\beta = 1$ and $g(x)$ has odd Hamming weight (so $(x+1) \nmid g(x)$, respecting Proposition~\ref{prop:bordered}). Because the $b$ blocks shift in lockstep, this single coupled orbit spans a subspace of rank at most $L - r$. Next append $a \in \{0, 1, 2\}$ shift-invariant all-ones rows: $a = 0$ adds none; $a = 1$ adds one random non-zero subset of block all-ones vectors (plus the border bit if $\beta = 1$); $a = 2$ adds both individual block all-ones vectors. Form $H_0 = [P \mid PA]$, compute its $\F_2$ RREF, and discard candidates whose rank differs from the target $m_0 = L - r + a$.
+  \item \textbf{Exact meet-in-the-middle enumeration of $V$:} Compute the $3n$ single-qubit syndromes $H_0 \Omega e^T \in \F_2^{m_0}$. Insert all $1 + 3n + 9\binom{n}{2}$ weight-$\le 2$ Paulis into an open-addressing hash table keyed by syndrome, checking collisions for non-stabilizer logicals of weight $\le 4$. Probe every weight-$3$ Pauli against the weight-$\le 2$ table (catching weight $\le 5$), then hash weight-$3$ Paulis against one another to enumerate the complete set $V$ of distinct non-stabilizer weight-$6$ logicals. To keep candidate screening fast, immediately abort the candidate if any logical of weight $\le 5$ is found or if $|V|$ exceeds a threshold ($250$ in the $2$-row run for $n = 62$; $450$ in the $1$-row runs for $n \in \{50, 55, 56\}$).
+  \item \textbf{Exact $1$-row and two-stage commuting $2$-row hitting-set boost:} If $V = \emptyset$, the base code already achieves $d \ge 7$. Otherwise:
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+    \item \emph{$1$-row exact check:} Solve~\eqref{eq:hs_linear} over $\F_2^{2n}$ via full Gauss--Jordan elimination. If consistent and $\mathrm{rank}_{\F_2}(\mathcal{S}_0 + \langle u \rangle) = m_0 + 1$, accept $\mathcal{S} = \mathcal{S}_0 \oplus \langle u \rangle$.
+    \item \emph{$2$-row commuting solver (when $1$-row fails and $|V| \le 180$):} Run up to $40$ randomized trials. In each trial, uniformly sample a subset $V_1 \subset V$ of size $s = 2k_0 - 4$ (or $\lfloor |V|/2 \rfloor$ if $2k_0 - 4 \ge |V|$, where $k_0 = n - m_0$) and solve the exact $\F_2$ linear system $\langle u_1, s_i \rangle_s = 0$ ($\forall s_i \in \mathcal{S}_0$), $\langle u_1, v \rangle_s = 1$ ($\forall v \in V_1$). If consistent and $u_1 \notin \mathcal{S}_0$, form the exact surviving set $V_{\mathrm{rem}} = \{v \in V : \langle u_1, v \rangle_s = 0\}$. Because $u_1$ is now fixed, the commutation constraint $\langle u_1, u_2 \rangle_s = 0$ is \emph{linear} in $u_2$: solve the exact $1$-row linear system for $u_2$ commuting with $\mathcal{S}_0 \cup \{u_1\}$ and hitting every $v \in V_{\mathrm{rem}}$. If consistent with $\mathrm{rank}_{\F_2}(\mathcal{S}_0 + \langle u_1, u_2 \rangle) = m_0 + 2$, immediately re-verify $d \ge 7$ from scratch via Stage~3.
+  \end{itemize}
+\end{enumerate}
+
+Table~\ref{tab:search_params} records the exact base-family parameters for all four codes. Each configuration ran single-threaded on commodity CPU hardware within an $18\text{--}45\,\mathrm{s}$ per-family search budget, demonstrating that once Propositions~\ref{prop:oddcycle} and~\ref{prop:bordered} eliminate structurally obstructed templates, random sampling within the surviving cyclic divisor families locates hitting-set-boostable pure $d = 7$ codes within seconds.
+
+\begin{table}[t]
+\centering
+\caption{Exact base-family parameters used in Stages~1--4 for each constructed code. Here $n = bL + \beta$ ($b = 2$), $g(x) \mid (x^L - 1)$ has degree $r = \deg g$, $a \in \{0,1,2\}$ is the number of invariant all-ones parity rows appended to the coupled cyclic orbit (giving base rank $m_0 = L - r + a$), $\Delta m \in \{1, 2\}$ is the number of commuting hitting-set rows adjoined (yielding final redundancy $m = m_0 + \Delta m$), and $|V|$ is the exact number of weight-$6$ logical operators annihilated.}
+\label{tab:search_params}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Code} & \textbf{Template} & $(b, L, \beta)$ & \textbf{Divisor $g(x)$} & $r$ & $a$ & $m_0$ & $\Delta m$ & $|V|$ & \textbf{Budget} \\
+\midrule
+$\qcode{55}{28}{7}$ & Bordered cyclic & $(2, 27, 1)$ & $x^2 + x + 1$ & $2$ & $1$ & $26$ & $1$ & $135$ & $25\,\mathrm{s}$ \\
+$\qcode{56}{29}{7}$ & Even-$L$ cyclic & $(2, 28, 0)$ & $(x + 1)^2$ & $2$ & $0$ & $26$ & $1$ & $98$ & $18\,\mathrm{s}$ \\
+$\qcode{62}{33}{7}$ & Odd-$L$ cyclic & $(2, 31, 0)$ & $(x + 1)(x^5 + x^2 + 1)$ & $6$ & $2$ & $27$ & $2$ & $124$ & $45\,\mathrm{s}$ \\
+$\qcode{50}{24}{7}$ & Odd-$L$ cyclic & $(2, 25, 0)$ & $x + 1$ & $1$ & $1$ & $25$ & $1$ & $150$ & $20\,\mathrm{s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Explicit Constructions and Verified Code Parameters}
+\label{sec:results}
+
+Table~\ref{tab:records} summarizes the four pure binary distance-$7$ stabilizer codes discovered by applying Section~\ref{sec:framework}, benchmarked directly against live \texttt{codetables.de}~\cite{GrasslCodeTables} ($q = 4$, verified December~20, 2026). Full machine-generated hexadecimal $(H_X, H_Z)$ specifications for all four codes appear in Appendix~\ref{app:matrices}, and Figure~\ref{fig:hs_geom} displays their hitting-set weight-$6$ kill yields, generator weight profiles, and maximal $\F_4$-subcode dimensions.
+
+\begin{table}[t]
+\centering
+\caption{Four verified pure distance-$7$ binary qubit stabilizer codes improving live \texttt{codetables.de} ($6 \to 7$, verified December~20, 2026). Here $m = n - k$, $\mathcal{S}_{\F_4} = \mathcal{S} \cap \omega\mathcal{S}$ is the maximal $\F_4$-linear subcode (Proposition~\ref{prop:evenm}), and ``Checked'' counts all weight-$\le 3$ Pauli operators exhaustively tested for syndrome collisions.}
+\label{tab:records}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}llccclrr@{}}
+\toprule
+\textbf{Record ID} & \textbf{Code} & \textbf{Status} & $m$ & \textbf{Live} & \textbf{Base + Hitting Set (wt-6 killed)} & $\dim_{\F_2}\mathcal{S}_{\F_4}$ & \textbf{Checked} \\
+\midrule
+\codeid{CALERA-QEC-D7-02} & $\qcode{55}{28}{7}$ & \textbf{New record} & $27$ (odd) & $6\text{--}9$ & $1{+}2{\times}27$, $x^2{+}x{+}1$, 1-row ($135$) & $0$ & $721{,}876$ \\
+\codeid{CALERA-QEC-D7-03} & $\qcode{56}{29}{7}$ & \textbf{New record} & $27$ (odd) & $6\text{--}9$ & $2{\times}28$, $(x{+}1)^2$, 1-row ($98$) & $0$ & $762{,}469$ \\
+\codeid{CALERA-QEC-D7-04} & $\qcode{62}{33}{7}$ & \textbf{New record} & $29$ (odd) & $6\text{--}10$ & $2{\times}31$, $(x{+}1)(x^5{+}x^2{+}1)$, 2-row ($124$) & $0$ & $1{,}038{,}346$ \\
+\midrule
+\codeid{CALERA-QEC-D7-01} & $\qcode{50}{24}{7}$ & Indep.\ add.$^{\dagger}$ & $26$ (even) & $6\text{--}9$ & $2{\times}25$, $x{+}1$, 1-row ($150$) & $2$ & $540{,}376$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\raggedright\footnotesize
+$^{\dagger}$Strictly non-$\F_4$-linear additive realization beating live \texttt{codetables.de} ($6 \to 7$); parameters $\qcode{50}{24}{7}$ were previously constructed via group rings over $\F_4$ by Yu and Zhu (\emph{Int.\ J.\ Theor.\ Phys.}\ 63, Art.\ 27, 2024)~\cite{YuZhu2024}.
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_hitting_set_geometry.pdf}
+  \caption{\textbf{(a)}~Number of weight-$6$ logical operators simultaneously annihilated by the exact $\F_2$ symplectic hitting-set step ($1$-row for $n \in \{50, 55, 56\}$; $2$-row commuting for $n = 62$). \textbf{(b)}~Pauli weight distributions of the $m$ stabilizer generators in canonical RREF form alongside $\dim_{\F_2}(\mathcal{S} \cap \omega\mathcal{S})$, showing total $\F_4$-antilinearity ($\mathcal{S} \cap \omega\mathcal{S} = \{0\}$) for all three odd-$m$ record codes.}
+  \label{fig:hs_geom}
+\end{figure}
+
+\paragraph{Structural Remarks on the Four Codes.}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Pure $\qcode{55}{28}{7}$ (\codeid{CALERA-QEC-D7-02}, $m = 27$ odd, New Odd-$m$ Record):} Built on a bordered $1 + 2 \times 27$ cyclic graph-state subcode using the odd-weight divisor $g(x) = x^2 + x + 1$ (satisfying Proposition~\ref{prop:bordered}) plus a border-coupled all-ones row. The $m_0 = 26$ base code has $135$ weight-$6$ logical operators; solving~\eqref{eq:hs_linear} finds a single commuting hitting-set row that eliminates all $135$ weight-$6$ logicals simultaneously, yielding a pure distance-$7$ code with $\dim_{\F_2}(\mathcal{S} \cap \omega\mathcal{S}) = 0$ and generator weights in $[27, 55]$ (mean $37.52$).
+  \item \textbf{Pure $\qcode{56}{29}{7}$ (\codeid{CALERA-QEC-D7-03}, $m = 27$ odd, New Odd-$m$ Record):} Built on an even-period $2 \times 28$ cyclic graph-state subcode with divisor $g(x) = (x+1)^2$. Because $L = 28$ is even, Proposition~\ref{prop:oddcycle} does not obstruct $1$-row hitting sets; a single hitting-set row annihilates all $98$ weight-$6$ logical operators of the $m_0 = 26$ base code, yielding $\dim_{\F_2}(\mathcal{S} \cap \omega\mathcal{S}) = 0$ and generator weights in $[32, 44]$ (mean $36.74$).
+  \item \textbf{Pure $\qcode{62}{33}{7}$ (\codeid{CALERA-QEC-D7-04}, $m = 29$ odd, New Odd-$m$ Record):} Built on a $2 \times 31$ cyclic graph-state subcode with divisor $g(x) = (x+1)(x^5+x^2+1)$ and both block all-ones rows. Because $L = 31$ is odd and both all-ones rows belong to $\mathcal{S}_0$, Proposition~\ref{prop:oddcycle} forbids any $1$-row hitting set. Splitting the $124$ weight-$6$ logical operators across two commuting rows $u_1, u_2$ with $\langle u_1, u_2 \rangle_s = 0$ eliminates all $124$ weight-$6$ logicals simultaneously, yielding $\dim_{\F_2}(\mathcal{S} \cap \omega\mathcal{S}) = 0$ and generator weights in $[31, 46]$ (mean $38.41$).
+  \item \textbf{Pure $\qcode{50}{24}{7}$ (\codeid{CALERA-QEC-D7-01}, $m = 26$ even, Independent Additive Realization):} Built on a $2 \times 25$ cyclic graph-state subcode with divisor $g(x) = x + 1$ and single all-ones mode. A single hitting-set row annihilates all $150$ weight-$6$ logical operators simultaneously, producing a strictly non-$\F_4$-linear code ($\dim_{\F_2}(\mathcal{S} \cap \omega\mathcal{S}) = 2$, i.e., a $1$-dimensional $\F_4$-subspace inside $26$ binary generators) with generator weights in $[30, 50]$ (mean $32.15$). While its parameters $\qcode{50}{24}{7}$ match the group-ring construction of Yu and Zhu~\cite{YuZhu2024}, it remains absent from live \texttt{codetables.de} ($6\text{--}9$ as of December~20, 2026) and demonstrates the hitting-set annihilation phenomenon at $150$ logicals per row.
+\end{itemize}
+
+\paragraph{Remark on Standard Code Propagation.}
+Checking standard quantum code propagation rules ($\qcode{n}{k}{d} \to \qcode{n+1}{k}{d}$ via ancilla padding and $\qcode{n}{k}{d} \to \qcode{n}{k-1}{d}$ via subcoding~\cite{CRSS1998}) against live \texttt{codetables.de} on December~20, 2026 shows that all immediately adjacent padded and subcoded cells ($\qcode{51}{24}{7}$, $\qcode{56}{28}{7}$, $\qcode{57}{29}{7}$, $\qcode{63}{33}{7}$, and $\qcode{n}{k-1}{7}$) already achieve lower bound $\ge 7$ on the live table. Thus the four improvements reported in Table~\ref{tab:records} are exact, isolated frontier advances on the live database.
+
+\section{Three-Tier Verification}
+\label{sec:verification}
+
+Because a single bit error in an additive stabilizer matrix can silently destroy commutativity, reduce rank, or introduce a low-weight logical operator, we check every code in three tiers: an exhaustive purity/distance check (Tier~1), a Lean kernel certificate of well-definedness and $d\le 7$ (Tier~2), and a cross-format Magma representation (Tier~3). Tier~1 is the only tier establishing $d \ge 7$; Tier~3 is a transcription check, not an independent proof.
+
+\paragraph{Tier 1: Exhaustive Meet-in-the-Middle Purity and Exact Distance Verification.}
+An additive stabilizer code $\mathcal{S} = \mathrm{rowsp}_{\F_2}(H)$ is pure with minimum distance $d \ge 7$ if and only if every distinct pair of Pauli operators $e_1, e_2$ of weight $\wt(e_1), \wt(e_2) \le 3$ produces distinct syndromes $H \Omega e_1^T \neq H \Omega e_2^T$ in $\F_2^m$ (since any nonzero $v \in \mathcal{S}^{\perp_s}$ of weight $\le 6$ splits as $v = e_1 + e_2$ with $\wt(e_1), \wt(e_2) \le 3$ and identical syndromes). The total number of weight-$\le 3$ Pauli operators on $n$ qubits is
+\[
+  N_{\le 3}(n) \;=\; 1 + 3n + 9\binom{n}{2} + 27\binom{n}{3}.
+\]
+For $n \in \{50, 55, 56, 62\}$, we compute the $m$-bit integer syndrome of every single operator in this space---$540{,}376$, $721{,}876$, $762{,}469$, and $1{,}038{,}346$ operators respectively ($3{,}063{,}067$ total)---sort the syndrome array, and confirm exactly \textbf{zero collisions}. This exhaustively rules out every nonzero stabilizer and every logical operator of weight $\le 6$, establishing purity and $d \ge 7$ with zero sampling or heuristic approximations. The bundled standalone Python/C verifier \texttt{verify\_qec\_d7\_standalone.py} performs this check, and we additionally reproduced it with a separately written NumPy script (\texttt{verify\_qec\_d7\_numpy\_crosscheck.py}, included) with identical results on all four codes. Exact distance $d = 7$ is then established by exhibiting an explicit weight-$7$ logical operator $w \in \mathcal{S}^{\perp_s} \setminus \mathcal{S}$ for each code (Table~\ref{tab:witnesses}).
+
+\begin{table}[t]
+\centering
+\caption{Explicit weight-$7$ logical witnesses ($w \in \mathcal{S}^{\perp_s} \setminus \mathcal{S}$, certifying $d \le 7$ and hence exact $d = 7$) and verification summary (exhaustive MITM check, Lean~4.33.0 kernel checking, Magma cross-format check).}
+\label{tab:witnesses}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}llllcl@{}}
+\toprule
+\textbf{Code} & \textbf{Wt-7 Logical Witness (0-indexed)} & \textbf{Lean~4.33.0 Axioms} & \textbf{3-Format} & \textbf{Collisions} & \textbf{SHA-256 (prefix)} \\
+\midrule
+$\qcode{55}{28}{7}$ & $Y_0 Z_1 X_2 Y_5 Y_8 Y_{31} Y_{35}$ & \texttt{[propext, Quot.sound]} & Exact & $0 / 721{,}876$ & \texttt{f094534279a03843} \\
+$\qcode{56}{29}{7}$ & $Z_0 Y_1 Z_2 Y_7 X_8 Y_{33} X_{43}$ & \texttt{[propext, Quot.sound]} & Exact & $0 / 762{,}469$ & \texttt{6701bf5240908384} \\
+$\qcode{62}{33}{7}$ & $X_0 Z_1 Y_2 X_8 X_{33} Y_{56} Z_{57}$ & \texttt{[propext, Quot.sound]} & Exact & $0 / 1{,}038{,}346$ & \texttt{d96e54993c61f0ab} \\
+$\qcode{50}{24}{7}$ & $Z_0 Z_1 Z_2 Y_5 Z_{23} Z_{26} Y_{40}$ & \texttt{[propext, Quot.sound]} & Exact & $0 / 540{,}376$ & \texttt{42f53b6725a7580a} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Tier 2: Machine-Checked Lean~4.33.0 Kernel Certificates.}
+In \codeid{PureBinaryQECD7Records.lean}, we formalize all four stabilizer matrices and weight-$7$ logical witnesses in Lean~4.33.0~\cite{deMouraUllrich2021} and prove $16$ kernel-checked theorems ($4$ per code) purely by \texttt{by decide} (zero \texttt{sorry}, zero \texttt{native\_decide}):
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt]
+  \item \codeid{*_dims}: exact generator count $m$ and logical qubit count $k = n - m$ (depends on zero axioms);
+  \item \codeid{*_commutes}: all $m^2$ pairs of stabilizer generators satisfy $\langle s_i, s_j \rangle_s = 0$;
+  \item \codeid{*_full_rank}: exact $\F_2$-rank $m$ via a certified pivot-inverse witness $T \cdot H|_{\mathrm{piv}} = I_m$;
+  \item \codeid{*_wt7_logical}: the explicit witness $w$ has Pauli weight~$7$, commutes with every generator in $\mathcal{S}$, and reduces to a nonzero remainder modulo the certified RREF basis of $\mathcal{S}$ (proving $w \notin \mathcal{S}$ and hence $d \le 7$).
+\end{enumerate}
+The file ends with \texttt{\#print axioms} for all $16$ theorems; under Lean~4.33.0 this confirms that every theorem depends at most on the standard kernel axioms \texttt{[propext, Quot.sound]}, with zero \texttt{sorryAx} and zero \texttt{Lean.ofReduceBool}.
+
+\paragraph{Tier 3: Magma Additive-Code Representation.}
+The companion Magma submission script (\texttt{grassl\_\allowbreak codetables\_\allowbreak submission.txt}) encodes all four matrices over $\F_4 = \F_2[\omega]/(\omega^2 + \omega + 1)$ using the exact mapping $I \mapsto 0$, $X \mapsto 1$, $Z \mapsto \omega$, $Y \mapsto \omega^2$ and instantiates each code via \texttt{AdditiveCode(GF(2), M)} and \texttt{QuantumCode(C)} in Magma~\cite{BosmaCannonPlayoust1997}. Because all four codes are strictly non-$\F_4$-linear, wrapping \texttt{M} in \texttt{LinearCode(M)} would artificially span $\mathcal{S} + \omega\mathcal{S}$ of dimension $50, 54, 54, 58$ respectively and destroy self-orthogonality; direct \texttt{AdditiveCode(GF(2), M)} construction is essential. Automated cross-format auditing checks equality across the JSON, Lean~4, and Magma-script representations for all $109$ stabilizer rows and all $4$ weight-$7$ witnesses. Magma itself is proprietary and was not required for Tiers~1--2; the script is provided for \texttt{codetables.de} and for readers with Magma access.
+
+\section{Scope, Attribution, and Artifact Availability}
+\label{sec:scope}
+
+\paragraph{Honest Methodological Scope.}
+The cyclic divisor graph-state construction and exact $\F_2$ symplectic hitting-set solver specified in Section~\ref{sec:algorithm} executed directly as a standalone combinatorial algorithm; no proprietary software is required to reproduce, verify, or extend these constructions. The discovery search prototype itself is not bundled in the verification archive; all four constructed codes are fully explicit in Appendix~\ref{app:matrices} and in the JSON/Lean/Magma artifacts, and Stages~1--4 of Section~\ref{sec:algorithm} provide the complete algorithmic specification needed to re-implement or extend the search.
+
+\paragraph{Prior-Art Credit.}
+To the best of our knowledge relative to live \texttt{codetables.de} (verified December~20, 2026) and the published literature, three of the four codes ($\qcode{55}{28}{7}$, $\qcode{56}{29}{7}$, and $\qcode{62}{33}{7}$) are new odd-$m$ records, whereas $\qcode{50}{24}{7}$ independently matches the parameters previously established via group rings over $\F_4$ by Cong Yu and Shixin Zhu~\cite{YuZhu2024} while also advancing the live \texttt{codetables.de} table ($6 \to 7$).
+
+\paragraph{Verification Artifacts.}
+All companion verification artifacts are released openly with SHA-256 checksums and can be audited with open-source tools only (Python, gcc, Lean~4) for Tiers~1--2; the Magma script requires Magma. Artifacts are archived on Zenodo (DOI~\zenododoi):
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+  \item \texttt{pure\_binary\_qec\_d7\_records.json} --- machine-readable stabilizer matrices and metadata;
+  \item \texttt{PureBinaryQECD7Records.lean} --- pure Lean~4.33.0 kernel proofs ($16$ theorems, zero \texttt{sorry});
+  \item \texttt{grassl\_codetables\_submission.txt} --- ready-to-run Magma \texttt{AdditiveCode(GF(2), M)} script;
+  \item \texttt{verify\_qec\_d7\_standalone.py} --- self-contained Python/C exhaustive weight-$\le 3$ MITM verifier;
+  \item \texttt{verify\_qec\_d7\_numpy\_crosscheck.py} --- independent NumPy re-implementation of the same checks.
+\end{itemize}
+
+{\small
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\clearpage
+\appendix
+\section{Explicit Stabilizer Generator Matrices in Hexadecimal Bit-Packed Form}
+\label{app:matrices}
+
+For complete self-containment, we list all $m$ stabilizer generators $(H_X, H_Z)$ for each of the four codes in little-endian hexadecimal bit-packed form: bit $j \in \{0, \dots, n-1\}$ of $H_X$ (resp.\ $H_Z$) equals $1$ if and only if qubit $j$ carries an $X$ or $Y$ (resp.\ $Z$ or $Y$) Pauli operator. Each table is generated directly from \codeid{pure_binary_qec_d7_records.json} and matches the Lean~4.33.0 and Magma certificates bit-for-bit.
+
+\input{generated_appendix_tables.tex}
+
+\end{document}

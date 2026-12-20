@@ -1,0 +1,128 @@
+\begin{thebibliography}{10}
+
+\bibitem{BallCentellesHuber2023}
+Simeon Ball, Aina Centelles, and Felix Huber.
+\newblock Quantum error-correcting codes and their geometries.
+\newblock {\em Annales de l'Institut Henri Poincar{\'e} D}, 10(2):337--405,
+  2023.
+
+\bibitem{BierbrauerEdel2000}
+J{\"u}rgen Bierbrauer and Yves Edel.
+\newblock Quantum twisted codes.
+\newblock {\em Journal of Combinatorial Designs}, 8(3):174--188, 2000.
+
+\bibitem{BosmaCannonPlayoust1997}
+Wieb Bosma, John Cannon, and Catherine Playoust.
+\newblock The {Magma} algebra system. {I}. the user language.
+\newblock {\em Journal of Symbolic Computation}, 24(3--4):235--265, 1997.
+
+\bibitem{CRSS1997}
+A.~R. Calderbank, E.~M. Rains, P.~W. Shor, and N.~J.~A. Sloane.
+\newblock Quantum error correction and orthogonal geometry.
+\newblock {\em Physical Review Letters}, 78(3):405--408, 1997.
+
+\bibitem{CRSS1998}
+A.~R. Calderbank, E.~M. Rains, P.~W. Shor, and N.~J.~A. Sloane.
+\newblock Quantum error correction via codes over {GF(4)}.
+\newblock {\em IEEE Transactions on Information Theory}, 44(4):1369--1387,
+  1998.
+
+\bibitem{Cross2009}
+Andrew Cross, Graeme Smith, John~A. Smolin, and Bei Zeng.
+\newblock Codeword stabilized quantum codes.
+\newblock {\em IEEE Transactions on Information Theory}, 55(1):433--438, 2009.
+
+\bibitem{Danielsen2009}
+Lars~Eirik Danielsen.
+\newblock Graph-based classification of self-dual additive codes over finite
+  fields.
+\newblock {\em Advances in Mathematics of Communications}, 3(4):329--348, 2009.
+
+\bibitem{DanielsenParker2006}
+Lars~Eirik Danielsen and Matthew~G. Parker.
+\newblock On the classification of all self-dual additive codes over {GF(4)} of
+  length up to 12.
+\newblock {\em Journal of Combinatorial Theory, Series A}, 113(7):1351--1367,
+  2006.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean 4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, volume 12699 of {\em Lecture
+  Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem{GrasslCodeTables}
+Markus Grassl.
+\newblock Bounds on the minimum distance of linear codes and quantum codes.
+\newblock Online available at \url{https://codetables.de}, 2007--2026.
+\newblock Accessed December 20, 2026.
+
+\bibitem{Grassl2021}
+Markus Grassl.
+\newblock Algebraic quantum codes: Linking quantum mechanics and discrete
+  mathematics.
+\newblock {\em International Journal of Computer Mathematics: Computer Systems
+  Theory}, 6(4):243--250, 2021.
+
+\bibitem{GrasslKlappeneckerRotteler2002}
+Markus Grassl, Andreas Klappenecker, and Martin R{\"o}tteler.
+\newblock Graphs, quadratic forms, and quantum codes.
+\newblock In {\em Proceedings of the 2002 IEEE International Symposium on
+  Information Theory (ISIT)}, page~45, 2002.
+
+\bibitem{Guan2023}
+Chaofeng Guan, Ruihu Li, Yiting Liu, and Zhi Ma.
+\newblock Some quaternary additive codes outperform linear counterparts.
+\newblock {\em IEEE Transactions on Information Theory}, 69(11):7122--7131,
+  2023.
+
+\bibitem{Guan2022}
+Chaofeng Guan, Ruihu Li, Liangdong Lu, and Yu~Yao.
+\newblock New binary quantum codes constructed from quasi-cyclic codes.
+\newblock {\em International Journal of Theoretical Physics}, 61:172, 2022.
+
+\bibitem{GulliverKim2004}
+T.~Aaron Gulliver and Jon-Lark Kim.
+\newblock Circulant based extremal additive self-dual codes over {GF(4)}.
+\newblock {\em IEEE Transactions on Information Theory}, 50(2):359--366, 2004.
+
+\bibitem{Ketkar2006}
+Avanti Ketkar, Andreas Klappenecker, Santosh Kumar, and Pradeep~Kiran
+  Sarvepalli.
+\newblock Nonbinary stabilizer codes over finite fields.
+\newblock {\em IEEE Transactions on Information Theory}, 52(11):4892--4914,
+  2006.
+
+\bibitem{LisonekSingh2014}
+Petr Lison{\v{e}}k and Vijaykumar Singh.
+\newblock Quantum codes from nearly self-orthogonal quaternary linear codes.
+\newblock {\em Designs, Codes and Cryptography}, 73(2):417--424, 2014.
+
+\bibitem{Rains1998}
+Eric~M. Rains.
+\newblock Quantum weight enumerators.
+\newblock {\em IEEE Transactions on Information Theory}, 44(4):1388--1394,
+  1998.
+
+\bibitem{SchlingemannWerner2001}
+Dirk Schlingemann and Reinhard~F. Werner.
+\newblock Quantum error-correcting codes associated with graphs.
+\newblock {\em Physical Review A}, 65(1):012308, 2001.
+
+\bibitem{VandenNest2004}
+Maarten Van~den Nest, Jeroen Dehaene, and Bart De~Moor.
+\newblock Graphical description of the action of local {Clifford}
+  transformations on graph states.
+\newblock {\em Physical Review A}, 69(2):022316, 2004.
+
+\bibitem{Varbanov2008}
+Zlatko Varbanov.
+\newblock Additive circulant graph codes over {GF(4)}.
+\newblock {\em Mathematica Macedonica}, 6:73--79, 2008.
+
+\bibitem{YuZhu2024}
+Cong Yu and Shixin Zhu.
+\newblock New binary quantum codes from group rings and skew group rings.
+\newblock {\em International Journal of Theoretical Physics}, 63:27, 2024.
+
+\end{thebibliography}
