@@ -4,13 +4,17 @@ Copyright (c) 2026 Calera Computing, Inc.
 SPDX-License-Identifier: MIT
 
 Standalone Zero-Shared-Code Independent Verifier for Pure Binary Qubit Quantum
-Code Records Improving Markus Grassl's Live codetables.de (q=4):
-  1. [[50, 24, 7]]_2 (PURE, independent non-F4-linear additive realization; beats live codetables.de 6..9, matches parameters of Yu & Zhu, IJTP 2024)
-  2. [[55, 28, 7]]_2 (PURE, new odd-m record; beats live codetables.de 6..9)
-  3. [[56, 29, 7]]_2 (PURE, new odd-m record; beats live codetables.de 6..9)
-  4. [[62, 33, 7]]_2 (PURE, new odd-m record; beats live codetables.de 6..10)
-  5. [[34, 11, 7]]_2 (PURE, new odd-m record; beats live codetables.de 6..9, mod 2005-06-29)
-  6. [[41, 16, 7]]_2 (PURE, new odd-m record; beats live codetables.de 6..9, mod 2006-04-03)
+Code Records Improving Markus Grassl's Live codetables.de (q=4, v2.0 — 10 codes):
+  1. [[50, 24, 7]]_2 (PURE, v1.0 provenance; matches Yu & Zhu, IJTP 2024; dominated by [[50,25,7]]_2)
+  2. [[55, 28, 7]]_2 (PURE, v1.0 provenance; dominated by lengthened [[54,28,7]]_2)
+  3. [[56, 29, 7]]_2 (PURE, undominated odd-m record)
+  4. [[62, 33, 7]]_2 (PURE, v1.0 provenance; overlaps Girard arXiv:2611.08744 round2-003; dominated by [[62,35,7]]_2)
+  5. [[34, 11, 7]]_2 (PURE, undominated odd-m record; mod 2005-06-29)
+  6. [[41, 16, 7]]_2 (PURE, undominated odd-m record; mod 2006-04-03)
+  7. [[50, 25, 7]]_2 (PURE, dominant odd-m record; mod 2006-04-03)
+  8. [[54, 28, 7]]_2 (PURE, dominant even-m record; mod 2006-04-03; lengthens to [[55,28,7]]_2)
+  9. [[57, 30, 7]]_2 (PURE, undominated odd-m record; mod 2006-04-03)
+ 10. [[62, 35, 7]]_2 (PURE, dominant odd-m record; mod 2006-04-03; raises [[62,34]] & [[62,33]])
 
 Checks for each code from pure_binary_qec_d7_records.json:
   (1) Exact Pauli syntax & dimensions (n, m, k = n - m)
@@ -246,8 +250,8 @@ def main():
             )
 
     print(
-        f"\nALL {verified_count}/6 PURE [[n,k,7]]_2 CODES INDEPENDENTLY VERIFIED "
-        "(5 new odd-m records + 1 independent additive [[50,24,7]]_2)."
+        f"\nALL {verified_count}/{len(bundle['records'])} PURE [[n,k,7]]_2 CODES INDEPENDENTLY VERIFIED "
+        "(7 undominated frontier codes; 8 absent from Yu-Zhu 2024 and Girard 2026; 11 live codetables.de cells raised)."
     )
 
 
