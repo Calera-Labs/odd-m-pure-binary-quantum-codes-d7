@@ -1,19 +1,19 @@
 // ============================================================================
 // Calera Computing, Inc. (ORCID: 0009-0006-5237-1112)
-// Pure Binary Qubit Quantum Code Records for codetables.de (q=4)
-// Verified Date: 2026-12-20 (live codetables.de q=4 tables)
-//   - 3 new odd-m records: [[55,28,7]]_2, [[56,29,7]]_2, [[62,33,7]]_2
+// Pure Binary Qubit Quantum Code Records for codetables.de (q=4) — v2.0
+// Verified Date: 2026-12-23 (live codetables.de q=4 tables)
+//   - 5 new odd-m records: [[34,11,7]]_2, [[41,16,7]]_2, [[55,28,7]]_2, [[56,29,7]]_2, [[62,33,7]]_2
 //   - 1 independent non-F4-linear additive realization of [[50,24,7]]_2
 //     (beats live codetables.de 6..9; matches parameters of Yu & Zhu, IJTP 2024)
 // Method: Cyclic Divisor Graph-State Subcodes + Commuting GF(2) Symplectic Hitting-Set
 // Format: Additive GF(4) generator matrices over F_4 = GF(2)[w]/(w^2+w+1)
 //   Mapping: I -> 0, X -> 1, Z -> w, Y -> w^2  (trace-Hermitian inner product)
-//   NOTE: All 4 codes are strictly non-F4-linear; pass M directly to AdditiveCode(GF(2), M).
+//   NOTE: All 6 codes are strictly non-F4-linear; pass M directly to AdditiveCode(GF(2), M).
 // ============================================================================
 
 F<w> := GF(4);
 
-// --- CALERA-QEC-D7-01: PURE [[50, 24, 7]]_2 (independent non-F4-linear additive realization; beats live codetables.de 6..9, matches Yu & Zhu IJTP 2024) ---
+// --- CALERA-QEC-D7-01: PURE [[50, 24, 7]]_2 (independent_non_gf4_linear_additive_realization_matching_Yu_Zhu_IJTP_2024; beats live codetables.de 6..9) ---
 // Method: Cyclic+1RowHittingSet(killed=150) | SHA-256: 42f53b6725a7580ad6d34f441904cd59dfe0b9ff632be94aec13cd6e5e7c7c49
 M_50_24 := Matrix(F, 26, 50, [
   1, w, w, w, 0, w, 0, 0, 0, w, 0, w, 0, 0, w, w, w, 0, 0, w, 0, 0, w, 0, w, 0, 1, w^2, 1, w^2, w^2, 0, 0, 1, w^2, w^2, 1, w, w, 1, 1, w, 0, 1, w^2, w^2, 1, w, w, w^2,
@@ -47,7 +47,7 @@ C_50_24 := AdditiveCode(GF(2), M_50_24);
 Q_50_24 := QuantumCode(C_50_24);
 print "[[50,24,7]] self-orthogonal:", IsSymplecticSelfOrthogonal(C_50_24), Q_50_24;
 
-// --- CALERA-QEC-D7-02: PURE [[55, 28, 7]]_2 (new odd-m record; beats live codetables.de 6..9) ---
+// --- CALERA-QEC-D7-02: PURE [[55, 28, 7]]_2 (new_odd_m_world_record; beats live codetables.de 6..9) ---
 // Method: Cyclic+1RowHittingSet(killed=135) | SHA-256: f094534279a03843ebc74a4070230a8e0f47f6d4a1f2e38a31a5a8527d5cc3ce
 M_55_28 := Matrix(F, 27, 55, [
   1, 0, 0, 0, 0, w, w, 0, 0, 0, w, w, w, w, w, 0, w, w, 0, w, 0, w, w, w, w, w^2, w^2, w, 1, w, 1, w, 1, 1, w^2, w, 0, 0, 0, 1, w, 1, 1, 0, 0, w, 1, w, 0, 1, w, w^2, 1, w^2, 0,
@@ -82,7 +82,7 @@ C_55_28 := AdditiveCode(GF(2), M_55_28);
 Q_55_28 := QuantumCode(C_55_28);
 print "[[55,28,7]] self-orthogonal:", IsSymplecticSelfOrthogonal(C_55_28), Q_55_28;
 
-// --- CALERA-QEC-D7-03: PURE [[56, 29, 7]]_2 (new odd-m record; beats live codetables.de 6..9) ---
+// --- CALERA-QEC-D7-03: PURE [[56, 29, 7]]_2 (new_odd_m_world_record; beats live codetables.de 6..9) ---
 // Method: Cyclic+1RowHittingSet(killed=98) | SHA-256: 6701bf524090838412d39edeee7375162c72fb0db5b145fde2ffee5e628a0002
 M_56_29 := Matrix(F, 27, 56, [
   w^2, w, w, w, 0, 0, 0, w, w, w, 0, 0, 0, w, w, w, w, w, w, 0, 0, 0, 0, 0, 0, 0, w, 1, 1, w, w, w, 0, w^2, w, 1, 0, 1, 0, 1, 0, w, w, 1, w, w^2, w^2, w^2, 1, 0, 0, 0, 1, w^2, w^2, w^2,
@@ -117,7 +117,7 @@ C_56_29 := AdditiveCode(GF(2), M_56_29);
 Q_56_29 := QuantumCode(C_56_29);
 print "[[56,29,7]] self-orthogonal:", IsSymplecticSelfOrthogonal(C_56_29), Q_56_29;
 
-// --- CALERA-QEC-D7-04: PURE [[62, 33, 7]]_2 (new odd-m record; beats live codetables.de 6..10) ---
+// --- CALERA-QEC-D7-04: PURE [[62, 33, 7]]_2 (new_odd_m_world_record; beats live codetables.de 6..10) ---
 // Method: Cyclic+2RowHittingSet(killed=124) | SHA-256: d96e54993c61f0abba6f1e2dd121971f6220ba1618d16098b0678d81b9c1482c
 M_62_33 := Matrix(F, 29, 62, [
   1, 0, w, 0, w, 0, 0, w, w, 0, w, w, w, w, 0, 0, 0, w, w, 0, 0, 0, w, 0, 0, 0, w, 0, 0, w, w, 0, w^2, 1, w, w, w, w^2, w, w, w, w, 0, 1, 1, 1, 1, 0, 0, 1, w, 1, 1, 0, w^2, w^2, w, 1, 1, 0, w, 1,
@@ -153,3 +153,67 @@ M_62_33 := Matrix(F, 29, 62, [
 C_62_33 := AdditiveCode(GF(2), M_62_33);
 Q_62_33 := QuantumCode(C_62_33);
 print "[[62,33,7]] self-orthogonal:", IsSymplecticSelfOrthogonal(C_62_33), Q_62_33;
+
+// --- CALERA-QEC-D7-05: PURE [[34, 11, 7]]_2 (new_odd_m_world_record; beats live codetables.de 6..9) ---
+// Method: Cyclic+1RowHittingSet(killed=143) | SHA-256: 83742760b590499938f5f9899431c79cb7563a5909b2f008da03d5b99b3a20fa
+M_34_11 := Matrix(F, 23, 34, [
+  1, w, w, 0, 0, 0, 0, 0, w, w, 0, 0, w, w, w, 0, 0, 0, 0, 0, 0, w, w, w, 1, 0, 1, w, 0, w^2, w, 1, 1, 0,
+  w, w^2, 0, 0, w, w, w, w, w, 0, 0, w, 0, w, w, w, 0, 0, 0, 0, 0, 0, 0, w^2, w^2, 0, 1, 0, w^2, 1, w, w^2, 0, w,
+  0, w, w^2, 0, 0, w, w, w, w, w, 0, 0, w, 0, w, w, w, 0, 0, 0, 0, 0, 0, 0, w^2, w^2, 0, 1, 0, w^2, 1, w, w^2, w,
+  w, w, 0, 1, w, w, 0, 0, 0, 0, 0, 0, 0, w, 0, w, w, w, 0, 0, 0, 0, w, 1, 1, w, w, 1, 0, 1, w, 0, w^2, 0,
+  w, 0, 0, w, w^2, 0, 0, w, w, w, w, 0, 0, 0, w, 0, w, w, w, 0, 0, 0, w, w^2, 0, 0, w^2, w^2, 0, 1, 0, w^2, 1, w,
+  0, 0, w, w, 0, 1, w, w, 0, 0, 0, 0, 0, 0, 0, w, 0, w, w, w, 0, 0, 0, w^2, w, 1, 1, w, w, 1, 0, 1, w, 0,
+  0, 0, 0, w, w, 0, 1, w, w, 0, 0, 0, 0, 0, 0, 0, w, 0, w, w, w, 0, w, 0, w^2, w, 1, 1, w, w, 1, 0, 1, 0,
+  w, w, w, w, 0, 0, w, w^2, 0, 0, w, 0, 0, 0, 0, 0, 0, w, 0, w, w, w, 0, w^2, 1, w, w^2, 0, 0, w^2, w^2, 0, 1, w,
+  0, 0, 0, 0, 0, w, w, 0, 1, w, w, w, 0, 0, 0, 0, 0, 0, w, 0, w, w, 0, 1, w, 0, w^2, w, 1, 1, w, w, 1, 0,
+  0, w, w, w, w, w, 0, 0, w, w^2, 0, w, w, 0, 0, 0, 0, 0, 0, w, 0, w, 0, 1, 0, w^2, 1, w, w^2, 0, 0, w^2, w^2, w,
+  w, w, 0, 0, 0, 0, 0, w, w, 0, 1, w, w, w, 0, 0, 0, 0, 0, 0, w, 0, w, 1, 0, 1, w, 0, w^2, w, 1, 1, w, 0,
+  w, 0, w, 0, w, w, 0, w, 0, 0, 0, 1, 0, 0, 0, 0, w, w, 0, w, w, 1, w, 1, 1, w^2, w^2, 1, 0, w, 0, w, w, w,
+  w, w, w, w, w, 0, w, w, w, 0, 0, 0, 1, 0, 0, 0, w, 0, w, w, 0, w^2, 0, w^2, 0, w, 0, w, 1, w, w, w, 0, 0,
+  w, w, 0, w, 0, 0, 0, 0, w, w, 0, w, 0, 1, 0, 0, w, 0, 0, 0, 0, 1, w, 1, w, w^2, 1, 1, w, w^2, w, 0, 0, w,
+  w, w, 0, 0, 0, w, 0, w, 0, w, w, 0, w, 0, 1, 0, w, 0, 0, w, w, 1, w, w^2, 0, 1, 0, 0, 1, 0, w^2, 0, w, 0,
+  0, w, 0, 0, w, w, w, w, w, 0, w, 0, 0, w, 0, 1, w, 0, 0, w, 0, w^2, 0, w^2, w, w^2, w, 1, 0, w^2, 0, 1, w, w,
+  0, 0, 0, 0, w, 0, w, 0, w, w, 0, w, 0, 0, w, 0, w^2, 0, 0, w, 0, 1, 0, 1, w, 1, 0, w^2, 1, w, w^2, w, w^2, 0,
+  0, w, 0, w, 0, w, w, w, w, 0, 0, 0, w, 0, 0, w, w, 1, 0, w, 0, 1, 0, 0, 1, 0, w^2, 0, w, w, w^2, 0, 1, 0,
+  0, w, w, w, w, 0, 0, w, 0, 0, w, 0, 0, w, 0, 0, 0, 0, 1, w, 0, 1, w, 0, 0, w^2, w, w^2, 1, 1, w^2, 0, w^2, 0,
+  w, w, w, 0, w, w, w, 0, 0, w, w, 0, 0, 0, w, 0, w, w, 0, w^2, 0, 1, 0, w, 0, w, 1, w, w, w, 0, 0, w^2, 0,
+  w, 0, w, 0, 0, w, 0, w, w, w, 0, 0, 0, 0, 0, w, w, 0, w, w, 1, 1, 0, 0, w, w, 0, 1, w^2, 1, w^2, w^2, w^2, 0,
+  w, w, w, w, w, w, w, w, w, w, w, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, w,
+  w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w^2
+]);
+C_34_11 := AdditiveCode(GF(2), M_34_11);
+Q_34_11 := QuantumCode(C_34_11);
+print "[[34,11,7]] self-orthogonal:", IsSymplecticSelfOrthogonal(C_34_11), Q_34_11;
+
+// --- CALERA-QEC-D7-06: PURE [[41, 16, 7]]_2 (new_odd_m_world_record; beats live codetables.de 6..9) ---
+// Method: Cyclic+1RowHittingSet(killed=140) | SHA-256: 08c6e5c9173ec2a2a739713b033a18af5d8e3688534e072d7f55a6efdef852b0
+M_41_16 := Matrix(F, 25, 41, [
+  w^2, 0, w, 0, 0, w, w, 0, w, 0, w, 0, 0, w, w, w, 0, w, 0, 0, 0, 0, w, 0, 0, w^2, 0, w^2, 1, 0, 1, 0, w^2, w^2, w, 0, 1, w, w, w^2, w,
+  w, w^2, w, 0, w, 0, 0, 0, w, w, w, 0, w, 0, 0, 0, 0, 0, 0, w, 0, 0, w, w, w^2, 0, 1, 0, 0, 1, w, 1, w^2, w^2, 1, w, w^2, 1, 0, w, w,
+  w, w, w^2, w, 0, w, 0, 0, 0, w, w, w, 0, w, 0, 0, 0, 0, 0, 0, w, 0, 0, w, w, w^2, 0, 1, 0, 0, 1, w, 1, w^2, w^2, 1, w, w^2, 1, 0, w,
+  0, w, w, w^2, w, 0, w, 0, 0, 0, w, w, w, 0, w, 0, 0, 0, 0, 0, 0, w, 0, 0, w, w, w^2, 0, 1, 0, 0, 1, w, 1, w^2, w^2, 1, w, w^2, 1, w,
+  w, 0, 0, 0, 1, w, w, 0, w, 0, w, 0, 0, w, w, 0, w, 0, w, w, w, 0, 0, 0, w^2, w, 0, w^2, w^2, 1, w, 0, w, w, w^2, w^2, 0, 1, 0, w^2, w,
+  0, w, w, w, w, 1, 0, 0, w, w, w, 0, w, 0, 0, 0, w, w, w, 0, 0, w, w, 0, w^2, w^2, 0, 0, 0, w^2, w^2, w, w^2, w, 0, w^2, 0, 0, w^2, 0, w,
+  0, 0, w, w, w, w, 1, 0, 0, w, w, w, 0, w, 0, 0, 0, w, w, w, 0, 0, w, w, 0, w^2, w^2, 0, 0, 0, w^2, w^2, w, w^2, w, 0, w^2, 0, 0, w^2, w,
+  0, 0, w, 0, 0, w, 0, w^2, w, 0, 0, 0, 0, 0, 0, w, w, 0, 0, 0, 0, 0, w, w, 1, 0, 1, w^2, w^2, 0, w, w^2, 0, w, 1, w, w^2, w^2, w, 0, w,
+  0, 0, 0, w, 0, 0, w, 0, w^2, w, 0, 0, 0, 0, 0, 0, w, w, 0, 0, 0, 0, 0, w, w, 1, 0, 1, w^2, w^2, 0, w, w^2, 0, w, 1, w, w^2, w^2, w, w,
+  0, 0, 0, 0, w, 0, 0, w, 0, w^2, w, 0, 0, 0, 0, 0, 0, w, w, 0, w, 0, 0, 0, w, w, 1, 0, 1, w^2, w^2, 0, w, w^2, 0, w, 1, w, w^2, w^2, w,
+  w, 0, w, w, w, w, w, w, 0, 0, 1, 0, w, 0, w, w, w, 0, 0, 0, 0, w, w, 0, w^2, w, 0, 1, w^2, 1, 1, w^2, w^2, w, 1, 0, 1, 1, 0, w^2, w,
+  w, w, w, 0, 0, w, 0, 0, 0, 0, w, w^2, w, w, w, 0, 0, w, w, w, 0, 0, 0, w, w^2, w^2, 0, 0, w, w^2, w^2, 1, 0, w^2, 0, 1, w^2, 1, w^2, 0, w,
+  w, w, w, w, 0, 0, w, 0, 0, 0, 0, w, w^2, w, w, w, 0, 0, w, w, 0, 0, 0, 0, w, w^2, w^2, 0, 0, w, w^2, w^2, 1, 0, w^2, 0, 1, w^2, 1, w^2, w,
+  0, w, 0, 0, 0, 0, w, 0, w, 0, w, w, 0, w^2, 0, 0, 0, 0, w, 0, 0, 0, w, 0, w^2, w, 1, w^2, w^2, 0, 0, w^2, 0, 1, w, w^2, w^2, 1, 1, 1, w,
+  w, 0, 0, w, w, 0, w, 0, w, w, w, 0, 0, 0, 1, w, w, 0, w, 0, w, 0, w, w, w^2, w^2, 0, 1, 0, w^2, w, 0, 0, 0, w^2, w, 0, w^2, w^2, 1, w,
+  w, w, w, w, 0, w, w, 0, w, w, 0, 0, w, 0, w, w^2, 0, w, w, 0, w, w, w, w, 1, w^2, 1, 0, w, 0, 1, w, w^2, 0, w, w^2, 1, 0, 1, w^2, w,
+  w, w, 0, 0, 0, 0, 0, 0, w, w, 0, w, w, w, w, 0, 1, 0, 0, 0, 0, w, 0, w, 1, 1, 1, 1, w^2, w, w, 1, 1, w^2, w, w, 0, 1, w, 1, w,
+  w, w, 0, w, w, 0, w, w, w, w, 0, w, 0, w, 0, 0, w, 1, w, w, w, 0, 0, 0, 1, 1, w^2, 1, w, w^2, 0, w, w, 1, 1, w, 1, 0, w^2, w, w,
+  w, w, w, 0, w, w, 0, w, w, w, w, 0, w, 0, w, 0, 0, w, 1, w, w, w, 0, 0, 0, 1, 1, w^2, 1, w, w^2, 0, w, w, 1, 1, w, 1, 0, w^2, w,
+  0, w, 0, 0, w, w, 0, w, 0, w, 0, 0, w, w, w, 0, w, 0, 0, w^2, 0, w, 0, 0, w^2, 0, w^2, 1, 0, 1, 0, w^2, w^2, w, 0, 1, w, w, w^2, 0, w,
+  w, 0, w, w, w, 0, w, w, w, 0, w, w, w, 0, w, w, w, 0, w, w, w^2, 0, w, 0, w^2, 0, w, 0, w^2, 0, w, 0, w^2, 0, w, 0, w^2, 0, w, 0, 0,
+  w, w, 0, w, w, w, 0, w, w, w, 0, w, w, w, 0, w, w, w, 0, w, 0, w^2, 0, w, 0, w^2, 0, w, 0, w^2, 0, w, 0, w^2, 0, w, 0, w^2, 0, w, 0,
+  w, w, w, 0, w, w, w, 0, w, w, w, 0, w, w, w, 0, w, w, w, 0, w, 0, w^2, 0, w, 0, w^2, 0, w, 0, w^2, 0, w, 0, w^2, 0, w, 0, w^2, 0, 0,
+  0, w, w, w, 0, w, w, w, 0, w, w, w, 0, w, w, w, 0, w, w, w, 0, w, 0, w^2, 0, w, 0, w^2, 0, w, 0, w^2, 0, w, 0, w^2, 0, w, 0, w^2, 0,
+  w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, w, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, w^2
+]);
+C_41_16 := AdditiveCode(GF(2), M_41_16);
+Q_41_16 := QuantumCode(C_41_16);
+print "[[41,16,7]] self-orthogonal:", IsSymplecticSelfOrthogonal(C_41_16), Q_41_16;

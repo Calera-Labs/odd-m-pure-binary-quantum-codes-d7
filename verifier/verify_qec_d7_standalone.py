@@ -9,6 +9,8 @@ Code Records Improving Markus Grassl's Live codetables.de (q=4):
   2. [[55, 28, 7]]_2 (PURE, new odd-m record; beats live codetables.de 6..9)
   3. [[56, 29, 7]]_2 (PURE, new odd-m record; beats live codetables.de 6..9)
   4. [[62, 33, 7]]_2 (PURE, new odd-m record; beats live codetables.de 6..10)
+  5. [[34, 11, 7]]_2 (PURE, new odd-m record; beats live codetables.de 6..9, mod 2005-06-29)
+  6. [[41, 16, 7]]_2 (PURE, new odd-m record; beats live codetables.de 6..9, mod 2006-04-03)
 
 Checks for each code from pure_binary_qec_d7_records.json:
   (1) Exact Pauli syntax & dimensions (n, m, k = n - m)
@@ -244,8 +246,8 @@ def main():
             )
 
     print(
-        f"\nALL {verified_count}/4 PURE [[n,k,7]]_2 CODES INDEPENDENTLY VERIFIED "
-        "(3 new odd-m records + 1 independent additive [[50,24,7]]_2)."
+        f"\nALL {verified_count}/6 PURE [[n,k,7]]_2 CODES INDEPENDENTLY VERIFIED "
+        "(5 new odd-m records + 1 independent additive [[50,24,7]]_2)."
     )
 
 
